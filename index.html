@@ -1,0 +1,707 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RENOMÉ</title>
+  <style>
+    :root{
+      --bg:#f3ece4; --bg2:#faf6f1; --card:#fffaf5; --ink:#2f251f; --muted:#7d6f64;
+      --line:rgba(88,64,45,.11); --brand:#9c7a60; --brand-2:#8b6b54; --shadow:0 18px 40px rgba(58,38,22,.09);
+      --radius:28px; --radius-md:20px; --max:1260px;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;background:linear-gradient(180deg,#f8f3ee 0%, #f3ece4 46%, #efe5da 100%);color:var(--ink);font-family:Inter,Arial,sans-serif} body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(28,16,10,.16),rgba(28,16,10,.14)),url('__RENOME_ASSET_001__');background-size:cover;background-position:center;background-attachment:fixed;z-index:-2} body::after{content:'';position:fixed;inset:0;background:linear-gradient(180deg,rgba(246,239,232,.80),rgba(243,236,228,.90) 28%,rgba(239,229,218,.95) 100%);z-index:-1}
+    img{display:block;max-width:100%}
+    a{text-decoration:none;color:inherit}
+    button,input{font:inherit}
+    body.modal-open{overflow:hidden}
+    .wrap{width:min(var(--max), calc(100vw - 24px)); margin:0 auto; padding:16px 0 28px}
+    .panel{background:linear-gradient(180deg,rgba(255,255,255,.66),rgba(255,250,245,.52)); border:1px solid rgba(255,255,255,.84); box-shadow:0 16px 36px rgba(58,38,22,.08), inset 0 1px 0 rgba(255,255,255,.76); border-radius:32px; backdrop-filter:blur(18px)}
+    .home-shell{display:flex; justify-content:center; padding:8px 0 18px}
+    .kiosk{width:min(820px, 100%); padding:0; background:transparent; border-radius:28px; box-shadow:none; position:relative}
+    .kiosk:before,.kiosk:after{content:none !important; display:none !important}
+    .screen{min-height:860px; background:linear-gradient(180deg,rgba(255,255,255,.62),rgba(250,246,241,.54)); border-radius:34px; padding:30px 24px 30px; box-shadow:0 18px 44px rgba(58,38,22,.10), inset 0 0 0 1px rgba(255,255,255,.88); backdrop-filter:blur(18px)}
+    .screen-head{display:grid; place-items:center; margin-bottom:18px; gap:10px}
+    .screen-head img{display:none}
+    .brand-logo-shell{display:flex;justify-content:center;align-items:center;padding:14px 20px;border-radius:28px;background:linear-gradient(180deg,rgba(255,255,255,.62),rgba(255,248,243,.34));border:1px solid rgba(255,255,255,.84);box-shadow:0 14px 30px rgba(58,38,22,.07), inset 0 1px 0 rgba(255,255,255,.76);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+    .brand-logo-shell img{display:block;width:min(420px,72vw);height:auto;filter:drop-shadow(0 10px 18px rgba(58,38,22,.06))}
+    .screen-sub{margin-top:2px; color:#9c8775; font-size:.84rem; text-transform:uppercase; letter-spacing:.16em; text-align:center} .brand-title{display:none} .brand-subline{width:min(240px,58vw);height:1px;background:linear-gradient(90deg,transparent,#c8b29f,transparent);margin:10px auto 0;position:relative} .brand-subline:after{content:'✦';position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:.75rem;color:#b5987d;background:#f5eee6;padding:0 10px}
+    .tile-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:16px; max-width:690px; margin:0 auto}
+    .tile{position:relative; aspect-ratio:1/1; border:1px solid rgba(255,255,255,.72); border-radius:28px; overflow:hidden; background:linear-gradient(180deg,rgba(255,255,255,.26),rgba(255,255,255,.12)); box-shadow:0 16px 36px rgba(54,35,22,.12), inset 0 1px 0 rgba(255,255,255,.72); cursor:pointer; padding:0; backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px)}
+    .tile img{width:100%; height:100%; object-fit:cover; transform:scale(1.02); transition:transform .35s ease, filter .35s ease; filter:saturate(.95) contrast(.98)}
+    .tile:after{content:""; position:absolute; inset:0; background:linear-gradient(180deg,rgba(255,255,255,.18),rgba(255,255,255,0) 26%,rgba(31,24,18,.08) 72%,rgba(31,24,18,.14));} .tile:before{content:"";position:absolute;left:10px;right:10px;top:10px;height:38%;border-radius:22px;background:linear-gradient(180deg,rgba(255,255,255,.34),rgba(255,255,255,0));z-index:1;pointer-events:none}
+    .tile span{position:absolute; left:10px; right:10px; bottom:10px; z-index:2; padding:12px 14px; text-align:center; background:linear-gradient(180deg,rgba(255,255,255,.56),rgba(255,248,243,.32)); border:1px solid rgba(255,255,255,.64); border-radius:999px; backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px); font-size:.95rem; font-weight:650; color:#2d221b; box-shadow:0 8px 16px rgba(31,24,18,.06), inset 0 1px 0 rgba(255,255,255,.72)}
+    .view{display:none}
+    .view.active{display:block}
+    .toolbar{display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:18px}
+    .back-btn,.top-btn,.btn,.add-btn{border:1px solid var(--line); background:#fff; color:var(--ink); border-radius:999px; padding:12px 18px; cursor:pointer; font-weight:700; box-shadow:none}
+    .top-btn,.btn.primary,.add-btn{background:var(--brand-2); color:#fff; border-color:var(--brand-2)}
+    .page-head{display:grid; grid-template-columns:160px 1fr 160px; align-items:center; gap:12px; margin-bottom:18px}
+    .page-head .center{display:grid; place-items:center}
+    .page-head img{width:min(210px,48vw)}
+    .page-title{margin:0; font-family:Georgia, 'Times New Roman', serif; font-size:clamp(1.9rem,3vw,3rem); font-weight:400; line-height:1}
+    .page-note{margin:8px 0 0; color:var(--muted); line-height:1.65}
+    .hero{display:grid; grid-template-columns:1.1fr .9fr; gap:18px; margin-bottom:18px}
+    .hero-copy{padding:28px}
+    .hero-copy h1{margin:10px 0 10px; font-family:Georgia,'Times New Roman',serif; font-size:clamp(2.4rem,4vw,4rem); font-weight:400; line-height:.95}
+    .hero-copy p{margin:0; color:var(--muted); line-height:1.7}
+    .hero-image{overflow:hidden}
+    .hero-image img{width:100%; height:100%; object-fit:cover; min-height:260px; filter:saturate(.96)}
+    .eyebrow{display:inline-block; padding:8px 12px; background:rgba(156,122,96,.12); color:var(--brand); border-radius:999px; font-size:.74rem; font-weight:800; text-transform:uppercase; letter-spacing:.14em}
+    .chips{display:flex; gap:10px; flex-wrap:wrap; margin-bottom:16px}
+    .chip{padding:10px 14px; border-radius:999px; background:#fff; border:1px solid var(--line); font-weight:700; color:var(--muted); cursor:pointer}
+    .chip.active{background:#efe5db; color:var(--ink)}
+    .layout{display:grid; grid-template-columns:minmax(0,1fr) 360px; gap:18px; align-items:start}
+    .section-card{padding:22px; margin-bottom:16px}
+    .section-title{display:flex; align-items:flex-end; justify-content:space-between; gap:12px; padding-bottom:14px; border-bottom:1px solid var(--line); margin-bottom:12px}
+    .section-title h2{margin:0; font-family:Georgia,'Times New Roman',serif; font-size:2rem; font-weight:400}
+    .section-title p{margin:6px 0 0; color:var(--muted)}
+    .rows{display:grid}
+    .row{display:grid; grid-template-columns:minmax(0,1fr) 90px 120px 48px; gap:14px; align-items:center; padding:14px 0; border-top:1px solid var(--line)}
+    .row:first-child{border-top:0}
+    .row b{display:block}
+    .row small{display:block; color:var(--muted); margin-top:4px}
+    .price-tag{font-weight:700}
+    .add-btn{width:40px; height:40px; padding:0; display:grid; place-items:center; font-size:1.1rem}
+    .cart{position:sticky; top:16px; padding:22px}
+    .cart h3{margin:10px 0; font-family:Georgia,'Times New Roman',serif; font-size:2rem; font-weight:400}
+    .cart p{margin:0; color:var(--muted); line-height:1.6}
+    .cart-empty{padding:14px; border-radius:18px; background:#fff; border:1px solid var(--line); color:var(--muted); margin:16px 0}
+    .cart-items{display:grid; gap:10px}
+    .cart-item{display:flex; justify-content:space-between; gap:10px; padding:14px; border-radius:18px; background:#fff; border:1px solid var(--line)}
+    .cart-item strong{display:block}
+    .cart-item small{display:block; color:var(--muted); margin-top:4px}
+    .counter{display:flex; align-items:center; gap:8px}
+    .counter button{width:28px; height:28px; border-radius:50%; border:0; background:#efe5db; color:var(--brand-2); cursor:pointer; font-weight:700}
+    .total{display:flex; justify-content:space-between; align-items:center; margin-top:14px; padding-top:14px; border-top:1px solid var(--line); font-weight:700}
+    .actions{display:flex; gap:10px; flex-wrap:wrap; margin-top:14px}
+    .list-card{padding:22px}
+    .menu-item{display:grid; grid-template-columns:minmax(0,1fr) 120px 48px; gap:14px; align-items:center; padding:16px 0; border-top:1px solid var(--line)} .menu-item b{display:block; font-size:1.08rem; line-height:1.25} .menu-item small{display:block; color:var(--muted); margin-top:6px; font-size:.92rem; line-height:1.35}
+    .menu-item:first-child{border-top:0}
+
+    .menu-item{grid-template-columns:minmax(0,1fr) 118px 44px !important; padding:16px 0 !important;}
+    .menu-main{display:grid;gap:6px;min-width:0}
+    .menu-name{font-weight:800;font-size:1.1rem;line-height:1.25;color:var(--ink)}
+    .menu-cat{display:inline-flex;width:max-content;max-width:100%;padding:5px 10px;border-radius:999px;background:rgba(156,122,96,.10);color:#8d7664;font-size:.84rem;font-weight:700;line-height:1.2}
+    .menu-item .price-tag{text-align:right;white-space:nowrap;color:#6f5848;font-weight:800}
+
+    .masters-grid{display:grid; grid-template-columns:repeat(5,1fr); gap:16px; margin-top:16px}
+    .master{overflow:hidden}
+    .master-photo{aspect-ratio:3/4.3; position:relative; overflow:hidden}
+    .master-photo img{width:100%; height:100%; object-fit:cover}
+    .master-info{padding:16px}
+    .master-info h3{margin:0 0 6px; font-size:1.08rem}
+    .master-info p{margin:0; color:var(--muted); line-height:1.6}
+    .shop-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:16px}
+    .shop-item{padding:16px}
+    .shop-item .pic{aspect-ratio:1/1; border-radius:20px; overflow:hidden; margin-bottom:12px}
+    .shop-item .pic img{width:100%; height:100%; object-fit:cover}
+    .shop-item h3{margin:0 0 8px; font-size:1.1rem}
+    .shop-item p{margin:0 0 12px; color:var(--muted); line-height:1.6}
+    .shop-item .foot{display:flex; justify-content:space-between; align-items:center; gap:12px}
+    .modal{position:fixed; inset:0; display:none; align-items:center; justify-content:center; padding:16px; background:rgba(24,18,14,.45); backdrop-filter:blur(8px); z-index:40}
+    .modal.open{display:flex}
+    .modal-card{width:min(460px,100%); padding:24px; border-radius:28px; background:linear-gradient(180deg,#fffaf5,#f4ece4); border:1px solid rgba(255,255,255,.85); box-shadow:0 30px 80px rgba(28,18,12,.22)}
+    .modal-card h2{margin:0 0 10px; font-family:Georgia,'Times New Roman',serif; font-size:2rem; font-weight:400}
+    .modal-card p{margin:0 0 12px; color:var(--muted); line-height:1.65}
+    .wifi-line{padding:14px 16px; border-radius:18px; background:#fff; border:1px solid var(--line); margin-top:10px}
+    .wifi-line small{display:block; color:var(--muted); text-transform:uppercase; letter-spacing:.12em; font-size:.72rem; font-weight:700; margin-bottom:4px}
+    .wifi-line strong{font-size:1.2rem; word-break:break-word}
+    .footer{padding:16px 4px 6px; text-align:center; color:rgba(125,111,100,.84); font-size:.92rem}
+    .tile:hover img{transform:scale(1.05);filter:saturate(1) contrast(1)} .mobile-sticky{display:none}
+    .lunar-layout{display:grid;grid-template-columns:1.05fr .95fr;gap:18px;align-items:start}
+    .lunar-hero{overflow:hidden;position:relative}
+    .lunar-hero img{width:100%;height:100%;object-fit:cover;min-height:320px}
+    .lunar-stack{display:grid;gap:16px}
+    .lunar-card{padding:22px}
+    .lunar-card h3{margin:0 0 10px;font-family:Georgia,'Times New Roman',serif;font-size:1.45rem;font-weight:400}
+    .lunar-card p,.lunar-card li{color:var(--muted);line-height:1.75}
+    .lunar-card ul{margin:8px 0 0;padding-left:18px}
+    .moon-badge{display:inline-flex;align-items:center;gap:10px;padding:12px 16px;border-radius:999px;background:linear-gradient(180deg,rgba(255,255,255,.56),rgba(255,248,243,.34));border:1px solid rgba(255,255,255,.72);color:var(--brand-2);font-weight:700;backdrop-filter:blur(14px)}
+    .moon-dot{width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#fff6e8 0,#f7e8c8 35%,#d9bd7f 70%,#b28a53 100%);box-shadow:0 0 0 4px rgba(201,171,111,.18)}
+    
+    .lunar-page{display:grid;gap:18px}
+    .lunar-top{display:grid;grid-template-columns:1fr;gap:18px;align-items:stretch}
+    .lunar-intro{padding:28px}
+    .lunar-intro h1{margin:6px 0 10px;font-family:Georgia,'Times New Roman',serif;font-size:clamp(2.3rem,4vw,4rem);font-weight:400;line-height:.95}
+    .lunar-intro p{margin:0;color:var(--muted);line-height:1.75}
+    .lunar-screenshot{overflow:hidden;padding:12px}
+    .lunar-screenshot img{width:100%;height:100%;object-fit:cover;border-radius:24px;box-shadow:0 18px 30px rgba(58,38,22,.08)}
+    .lunar-dash{display:grid;grid-template-columns:320px 1fr;gap:18px;align-items:start}
+    .lunar-cardx{padding:22px}
+    .lunar-month-nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+    .lunar-month-nav button{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:#fff;cursor:pointer}
+    .lunar-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;font-size:.92rem}
+    .lunar-grid .dow{color:var(--muted);font-size:.82rem;text-align:center;padding-bottom:4px}
+    .lunar-grid button{aspect-ratio:1/1;border:0;border-radius:50%;background:transparent;cursor:pointer;color:var(--ink)}
+    .lunar-grid button.muted{color:#b3a396}
+    .lunar-grid button.active{background:linear-gradient(180deg,#ceb399,#b89677);color:#fff;box-shadow:0 10px 20px rgba(184,150,119,.28)}
+    .lunar-grid button.today:not(.active){background:rgba(156,122,96,.13);color:var(--brand-2)}
+    .phase-row{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+    .phase-icons{display:flex;gap:10px;align-items:center}
+    .phase-icons span{width:20px;height:20px;border-radius:50%;display:inline-block;background:radial-gradient(circle at 70% 50%,#0f0f0f 34%,#d7d0cb 36%,#efedea 66%,#0f0f0f 68%)}
+    .phase-icons span.full{background:radial-gradient(circle,#e8dfd2 0,#d6c4af 54%,#b4916f 100%)}
+    .lunar-main-card{padding:24px}
+    .lunar-headline{display:flex;justify-content:space-between;gap:18px;align-items:flex-start;margin-bottom:18px}
+    .lunar-headline h2{margin:0;font-family:Georgia,'Times New Roman',serif;font-size:clamp(2rem,3.2vw,3.1rem);font-weight:400;line-height:1}
+    .lunar-pill{display:inline-flex;padding:8px 14px;border-radius:999px;background:rgba(156,122,96,.12);color:var(--brand-2);font-size:.9rem;font-weight:700}
+    .lunar-facts{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
+    .fact{padding:16px;border-radius:20px;background:rgba(255,255,255,.54);border:1px solid rgba(255,255,255,.74)}
+    .fact small{display:block;color:var(--muted);margin-bottom:6px}
+    .fact strong{display:block;font-size:1.02rem;line-height:1.35}
+    .lunar-content{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
+    .lunar-box{padding:20px;border-radius:24px;background:rgba(255,255,255,.48);border:1px solid rgba(255,255,255,.72)}
+    .lunar-box h3{margin:0 0 12px;font-family:Georgia,'Times New Roman',serif;font-size:1.55rem;font-weight:400}
+    .lunar-box p,.lunar-box li{color:var(--muted);line-height:1.72}
+    .lunar-box ul{padding-left:18px;margin:0}
+    .lunar-bottom{display:grid;grid-template-columns:1.15fr .85fr;gap:16px;margin-top:16px}
+    .lunar-proc-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+    .mini-proc{overflow:hidden;border-radius:18px;background:rgba(255,255,255,.56);border:1px solid rgba(255,255,255,.72)}
+    .mini-proc img{width:100%;height:110px;object-fit:cover}
+    .mini-proc .txt{padding:10px} .mini-proc b{line-height:1.25} .mini-proc small{display:block;line-height:1.4}
+    .mini-proc b{display:block;font-size:.94rem;margin-bottom:4px}
+    .mini-proc small{color:var(--muted)}
+    .affirm{display:flex;flex-direction:column;justify-content:center}
+    .affirm blockquote{margin:0;color:#8f7867;font-family:Georgia,'Times New Roman',serif;font-size:1.32rem;line-height:1.7}
+    .lunar-note{margin-top:14px;padding:16px;border-radius:20px;background:rgba(255,255,255,.48);color:var(--muted);text-align:center}
+
+    
+    .masters-page-head{display:block;margin-bottom:26px;padding:28px;overflow:hidden;position:relative;text-align:center}
+    .masters-page-head:before{content:"";position:absolute;inset:auto -120px -140px auto;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.46),transparent 68%);pointer-events:none}
+    .masters-copy{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:auto;max-width:880px;margin:0 auto}
+    .masters-copy h1{margin:12px 0 12px;font-family:Georgia,'Times New Roman',serif;font-size:clamp(2.6rem,4.8vw,4.6rem);font-weight:400;line-height:.96;letter-spacing:-.04em;color:#362821}
+    .masters-copy p{margin:0;color:var(--muted);font-size:1.04rem;line-height:1.78;max-width:860px}
+    .masters-tags{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin:20px 0 0}
+    .masters-tags span{padding:10px 14px;border-radius:999px;background:rgba(156,122,96,.09);border:1px solid rgba(156,122,96,.13);color:#846d5c;font-size:.92rem;font-weight:750}
+    .masters-page-head .actions{justify-content:center;margin-top:18px}
+    .masters-collage{position:relative;z-index:1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;min-height:auto;margin-top:24px}
+    .masters-collage .collage-item{position:relative;overflow:hidden;border-radius:26px;background:#efe7dd;border:1px solid rgba(255,255,255,.72);box-shadow:0 16px 32px rgba(58,38,22,.08);aspect-ratio:3/4.2}
+    .masters-collage .collage-item:first-child{grid-row:auto}
+    .masters-collage img{width:100%;height:100%;object-fit:cover;object-position:center top;display:block;filter:saturate(.97) contrast(.99)}
+    .masters-section-title{display:flex;align-items:end;justify-content:space-between;gap:16px;margin:8px 4px 18px;flex-wrap:wrap}
+    .masters-section-title h2{margin:6px 0 0;font-family:Georgia,'Times New Roman',serif;font-size:clamp(1.9rem,3vw,3rem);font-weight:400;line-height:1;color:#362821}
+    .masters-section-title p{margin:0;color:var(--muted);line-height:1.6;max-width:520px}
+    .masters-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+    .master-card{overflow:hidden;padding:0;display:flex;flex-direction:column;min-height:100%;border-radius:28px;background:linear-gradient(180deg,rgba(255,255,255,.62),rgba(255,248,241,.46))}
+    .master-photo{aspect-ratio:3/4.12;position:relative;overflow:hidden;background:#efe7dd}
+    .master-photo img{width:100%;height:100%;object-fit:cover;object-position:center top;display:block;transition:transform .45s ease,filter .45s ease;filter:saturate(.96) contrast(.99)}
+    .master-card:hover .master-photo img{transform:scale(1.032);filter:saturate(1) contrast(1)}
+    .master-photo:after{content:"";position:absolute;inset:auto 0 0 0;height:34%;background:linear-gradient(180deg,transparent,rgba(38,27,20,.32));pointer-events:none}
+    .master-label{position:absolute;left:12px;bottom:12px;z-index:1;padding:8px 11px;border-radius:999px;background:rgba(255,250,245,.82);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.88);color:#876a53;font-size:.74rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;max-width:calc(100% - 24px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .master-info{padding:16px;display:flex;flex-direction:column;gap:9px;background:linear-gradient(180deg,rgba(255,255,255,.44),rgba(255,250,245,.26))}
+    .master-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+    .master-info h3{margin:0;font-family:Georgia,'Times New Roman',serif;font-size:1.28rem;font-weight:400;line-height:1.08;color:#362821}
+    .master-index{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:rgba(156,122,96,.10);color:#8a6a53;font-size:.8rem;font-weight:800;flex:0 0 auto}
+    .master-role{margin:5px 0 0;color:#806a59;font-weight:750;line-height:1.42;font-size:.95rem}
+    .master-desc{margin:0;color:var(--muted);line-height:1.62;font-size:.91rem}
+    .master-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding-top:2px}
+    .master-note{font-size:.82rem;color:#9a8676}
+    .master-foot .btn{padding:9px 14px}
+
+    @media (max-width:1100px){
+      .layout,.hero{grid-template-columns:1fr}
+      .cart{position:static}
+      .masters-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+      .masters-collage{grid-template-columns:repeat(4,minmax(0,1fr))}
+      .shop-grid{grid-template-columns:1fr 1fr}
+      .lunar-top,.lunar-dash,.lunar-bottom{grid-template-columns:1fr}
+      .lunar-facts{grid-template-columns:repeat(2,1fr)}
+      .lunar-content{grid-template-columns:1fr}
+      .lunar-proc-grid{grid-template-columns:repeat(2,1fr)}
+    }
+    @media (max-width:780px){
+      .screen{padding:18px 10px 22px}
+      .tile-grid{grid-template-columns:repeat(2,1fr); gap:10px; max-width:460px}
+      .page-head{grid-template-columns:1fr; justify-items:center}
+      .layout{grid-template-columns:1fr}
+      .row{grid-template-columns:minmax(0,1fr) 78px 96px 42px; gap:10px}
+      .menu-item{grid-template-columns:minmax(0,1fr) 100px 42px}
+      .masters-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .shop-grid{grid-template-columns:1fr}
+      .lunar-layout{grid-template-columns:1fr}
+      .lunar-intro,.lunar-main-card,.lunar-cardx,.lunar-box{padding:18px}
+      .lunar-grid{gap:6px;font-size:.88rem}
+      .lunar-headline{flex-direction:column}
+      .lunar-facts{grid-template-columns:1fr 1fr}
+      .lunar-proc-grid{grid-template-columns:1fr 1fr}
+      .mobile-sticky{display:block; position:sticky; bottom:10px; z-index:20; margin-top:14px}
+      .mobile-sticky .btn{width:100%}
+      .masters-page-head{padding:18px}
+      .masters-copy{min-height:auto}
+      .masters-copy h1{font-size:2.7rem}
+      .masters-collage{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+      .masters-section-title{display:block;text-align:left}
+      .master-foot{flex-direction:column;align-items:stretch}
+      .master-foot .btn{width:100%}
+    }
+    @media (max-width:560px){
+      .wrap{width:min(var(--max), calc(100vw - 14px)); padding:10px 0 20px}
+      .kiosk{padding:0; border-radius:24px}
+      .tile{border-radius:22px}
+      .tile span{font-size:.9rem; padding:10px 10px}
+      .hero-copy,.section-card,.list-card,.cart,.modal-card{padding:18px}
+      .screen{min-height:auto}
+      .kiosk:after{display:none}
+      .modal{align-items:flex-end; padding:10px}
+      .modal-card{border-radius:24px 24px 18px 18px}
+      .modal-card .actions{display:grid; grid-template-columns:1fr}
+      .masters-copy h1{font-size:2.35rem}
+      .masters-copy p{font-size:.98rem}
+      .masters-tags{justify-content:flex-start}
+      .masters-collage{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .masters-grid{grid-template-columns:1fr}
+      .master-info h3{font-size:1.22rem}
+      .master-foot{flex-direction:column;align-items:stretch}
+      .master-foot .btn{width:100%}
+    }
+  
+    .masters-clean-view{padding-top:0}
+    .masters-grid-clean{margin-top:10px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+    .masters-grid-clean .master-card{border-radius:30px;overflow:hidden;background:linear-gradient(180deg,rgba(255,255,255,.64),rgba(255,248,241,.46));box-shadow:0 18px 38px rgba(58,38,22,.08), inset 0 1px 0 rgba(255,255,255,.72);border:1px solid rgba(255,255,255,.78)}
+    .masters-grid-clean .master-photo{aspect-ratio:3/4.15;border-radius:30px 30px 0 0;overflow:hidden;background:#eee7df;position:relative}
+    .masters-grid-clean .master-photo img{width:100%;height:100%;object-fit:cover;object-position:center top;display:block;filter:saturate(.98) contrast(.99);transition:transform .4s ease}
+    .masters-grid-clean .master-card:hover .master-photo img{transform:scale(1.025)}
+    .masters-grid-clean .master-photo:after{content:"";position:absolute;inset:auto 0 0 0;height:38%;background:linear-gradient(180deg,transparent,rgba(43,31,23,.36));pointer-events:none}
+    .masters-grid-clean .master-label{position:absolute;left:13px;bottom:13px;z-index:2;padding:9px 12px;border-radius:999px;background:rgba(255,250,245,.82);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.9);color:#876a53;font-size:.74rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;max-width:calc(100% - 26px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .masters-grid-clean .master-info{padding:16px;background:linear-gradient(180deg,rgba(255,255,255,.5),rgba(255,250,245,.3));display:flex;flex-direction:column;gap:9px}
+    .masters-grid-clean .master-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+    .masters-grid-clean .master-info h3{margin:0;font-family:Georgia,'Times New Roman',serif;font-size:1.3rem;font-weight:400;line-height:1.08;color:#362821}
+    .masters-grid-clean .master-index{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:rgba(156,122,96,.1);color:#8a6a53;font-size:.8rem;font-weight:800;flex:0 0 auto}
+    .masters-grid-clean .master-role{margin:5px 0 0;color:#806a59;font-weight:750;line-height:1.42;font-size:.94rem}
+    .masters-grid-clean .master-desc{margin:0;color:var(--muted);line-height:1.6;font-size:.9rem}
+    .masters-grid-clean .master-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding-top:2px}
+    .masters-grid-clean .master-note{font-size:.82rem;color:#9a8676}
+    .masters-grid-clean .master-foot .btn{padding:9px 14px}
+    @media (max-width:1100px){.masters-grid-clean{grid-template-columns:repeat(3,minmax(0,1fr))}}
+    @media (max-width:780px){.masters-grid-clean{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.masters-clean-view .toolbar{margin-bottom:12px}.masters-grid-clean .master-info{padding:14px}.masters-grid-clean .master-info h3{font-size:1.18rem}.masters-grid-clean .master-desc{font-size:.86rem}.masters-grid-clean .master-foot{flex-direction:column;align-items:stretch}.masters-grid-clean .master-foot .btn{width:100%}}
+    @media (max-width:480px){.masters-grid-clean{grid-template-columns:1fr}.masters-grid-clean .master-photo{aspect-ratio:3/4.05}}
+
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section id="homeView" class="view active">
+      <div class="home-shell">
+        <div class="kiosk">
+          <div class="screen">
+            <div class="screen-head"><div class="brand-logo-shell"><img src="__RENOME_ASSET_002__" alt="RENOMÉ"></div><div class="screen-sub">ваша красота — наше искусство</div>
+            </div><div class="brand-subline"></div>
+            <div class="tile-grid" id="homeTiles"></div>
+          </div>
+        </div>
+      </div>
+      <div class="footer">RENOMÉ touch menu</div>
+    </section>
+
+    <section id="priceView" class="view">
+      <div class="toolbar"><button class="back-btn" onclick="showView('homeView')">← Назад</button><button class="top-btn" onclick="openBooking()">Записаться</button></div>
+      <div class="hero">
+        <article class="panel hero-copy"><span class="eyebrow">price list</span><h1>Прайс</h1><p>Выбирайте услуги, добавляйте их в корзину и сразу отправляйте готовый список администратору в WhatsApp.</p><div class="actions"><a class="btn primary" id="priceCheckoutTop" href="#" target="_blank">Записаться в WhatsApp</a><button class="btn" onclick="openBooking()">Открыть запись</button></div></article>
+        <figure class="panel hero-image"><img src="__RENOME_ASSET_003__" alt="Прайс"></figure>
+      </div>
+      <div class="chips" id="priceChips"></div>
+      <div class="layout">
+        <div id="priceSections"></div>
+        <aside class="panel cart" id="priceCart"></aside>
+      </div>
+      <div class="mobile-sticky"><a class="btn primary" id="priceCheckoutMobile" href="#" target="_blank">Записаться в WhatsApp</a></div>
+    </section>
+
+    <section id="menuView" class="view">
+      <div class="toolbar"><button class="back-btn" onclick="showView('homeView')">← Назад</button><button class="top-btn" onclick="openBooking()">Записаться</button></div>
+      <div class="hero">
+        <article class="panel hero-copy"><span class="eyebrow">гостевое меню</span><h1>Меню</h1><p>Красивое гостевое меню RENOMÉ: кофе, чай, матча и лимонады. Выбирайте напиток, добавляйте в корзину и отправляйте администратору в WhatsApp.</p></article>
+        <figure class="panel hero-image"><img src="__RENOME_ASSET_004__" alt="Меню"></figure>
+      </div>
+      <div class="layout">
+        <div class="panel list-card" id="menuList"></div>
+        <aside class="panel cart" id="menuCart"></aside>
+      </div>
+      <div class="mobile-sticky"><a class="btn primary" id="menuCheckoutMobile" href="#" target="_blank">Оформить в WhatsApp</a></div>
+    </section>
+
+    <section id="mastersView" class="view masters-clean-view">
+      <div class="toolbar"><button class="back-btn" onclick="showView('homeView')">← Назад</button><button class="top-btn" onclick="openBooking()">Записаться</button></div>
+      <div class="masters-grid masters-grid-clean" id="mastersGrid"></div>
+    </section>
+
+    <section id="careView" class="view">
+      <div class="toolbar"><button class="back-btn" onclick="showView('homeView')">← Назад</button><button class="top-btn" onclick="openBooking()">Записаться</button></div>
+      <div class="hero">
+        <article class="panel hero-copy"><span class="eyebrow">care shop</span><h1>Уход после салона</h1><p>Подбор домашнего ухода и beauty‑товаров RENOMÉ. Добавьте нужные позиции и отправьте заказ в WhatsApp.</p></article>
+        <figure class="panel hero-image"><img src="__RENOME_ASSET_005__" alt="Уход"></figure>
+      </div>
+      <div class="layout">
+        <div class="shop-grid" id="shopGrid"></div>
+        <aside class="panel cart" id="shopCart"></aside>
+      </div>
+      <div class="mobile-sticky"><a class="btn primary" id="shopCheckoutMobile" href="#" target="_blank">Оформить в WhatsApp</a></div>
+    </section>
+  
+    <section id="lunarView" class="view">
+      <div class="toolbar"><button class="back-btn" onclick="showView('homeView')">← Назад</button><button class="top-btn" onclick="openBooking()">Записаться</button></div>
+      <div class="lunar-page">
+        <div class="lunar-top">
+          <article class="panel lunar-intro">
+            <span class="eyebrow">lunar beauty · dynamic</span>
+            <h1>Лунный календарь</h1>
+            <p>Здесь всё по‑настоящему полезно: календарь меняется по дате, вместе с ним обновляются лунная фаза, энергия дня, мягкие советы для красоты и список процедур, которые особенно гармоничны именно сегодня.</p>
+            <div class="actions" style="margin-top:16px"><button class="btn primary" onclick="openBooking()">Подобрать уход</button><a class="btn" href="https://wa.me/77010990330?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BF%D0%BE%D0%B4%D0%BE%D0%B1%D1%80%D0%B0%D1%82%D1%8C%20%D1%83%D1%85%D0%BE%D0%B4%20%D0%BF%D0%BE%20%D0%BB%D1%83%D0%BD%D0%BD%D0%BE%D0%BC%D1%83%20%D0%BA%D0%B0%D0%BB%D0%B5%D0%BD%D0%B4%D0%B0%D1%80%D1%8E%20%D0%B2%20RENOM%C3%89." target="_blank">Написать в WhatsApp</a></div>
+          </article>
+          
+        </div>
+        <div class="lunar-dash">
+          <aside class="panel lunar-cardx">
+            <div class="lunar-month-nav"><button onclick="changeLunarMonth(-1)">‹</button><strong id="lunarMonthLabel">Месяц</strong><button onclick="changeLunarMonth(1)">›</button></div>
+            <div class="lunar-grid" id="lunarCalendarGrid"></div>
+            <button class="btn" style="width:100%;margin-top:14px" onclick="goToTodayLunar()">Перейти к сегодня</button>
+            <div class="phase-row"><div><strong style="display:block;font-family:Georgia,'Times New Roman',serif;font-weight:400;font-size:1.15rem">Фазы Луны</strong><small style="color:var(--muted)">текущий ритм месяца</small></div><div class="phase-icons"><span></span><span></span><span class="full"></span><span></span><span></span></div></div>
+          </aside>
+          <section class="panel lunar-main-card">
+            <div class="lunar-headline">
+              <div>
+                <small style="display:block;color:var(--muted);margin-bottom:10px">Сегодня</small>
+                <h2 id="lunarDateTitle">—</h2>
+              </div>
+              <span class="lunar-pill" id="lunarDayName">—</span>
+            </div>
+            <div class="lunar-facts">
+              <div class="fact"><small>Лунный день</small><strong id="factLunarDay">—</strong></div>
+              <div class="fact"><small>Фаза Луны</small><strong id="factPhase">—</strong></div>
+              <div class="fact"><small>Луна в знаке</small><strong id="factSign">—</strong></div>
+              <div class="fact"><small>Энергия дня</small><strong id="factEnergy">—</strong></div>
+            </div>
+            <div class="lunar-content">
+              <article class="lunar-box"><h3>Совет дня по выбранной дате</h3><p id="lunarAdvice">—</p></article>
+              <article class="lunar-box"><h3>Благоприятно на эту дату</h3><ul id="lunarGood"></ul></article>
+              <article class="lunar-box"><h3>Лучше перенести на другой день</h3><ul id="lunarAvoid"></ul></article>
+            </div>
+            <div class="lunar-bottom">
+              <article class="lunar-box">
+                <h3>Рекомендованные процедуры RENOMÉ</h3>
+                <div class="lunar-proc-grid" id="lunarProcs"></div>
+              </article>
+              <article class="lunar-box affirm"><h3>Аффирмация дня</h3><blockquote id="lunarAffirm">—</blockquote></article>
+            </div>
+            <div class="lunar-note" id="lunarFooterNote">Луна подсказывает ритм, а выбор за вами.</div>
+          </section>
+        </div>
+      </div>
+    </section>
+
+
+  <div class="modal" id="wifiModal"><div class="modal-card"><h2>Wi‑Fi для гостей</h2><p>Скопируйте данные ниже и подключитесь вручную.</p><div class="wifi-line"><small>Сеть</small><strong>RENOME_GUEST</strong></div><div class="wifi-line"><small>Пароль</small><strong>renome2026</strong></div><div class="actions"><button class="btn primary" id="copyWifiBtn">Скопировать</button><button class="btn" onclick="closeModal('wifiModal')">Закрыть</button></div></div></div>
+  <div class="modal" id="infoModal"><div class="modal-card"><h2 id="infoTitle">Информация</h2><p id="infoText"></p><div class="actions"><a class="btn primary" id="infoAction" target="_blank" style="display:none">Открыть</a><button class="btn" onclick="closeModal('infoModal')">Закрыть</button></div></div></div>
+
+  <script>
+    const WHATSAPP = '77010990330';
+    const BOOKING_URL = 'https://n273379.alteg.io/company/198823/personal/select-services?utm_source=ig&utm_medium=social&utm_content=link_in_bio';
+
+    const homeTiles = [
+      {label:'Заказать напиток', image:'__RENOME_ASSET_004__', action:() => showView('menuView')},
+      {label:'Уход после салона', image:'__RENOME_ASSET_005__', action:() => showView('careView')},
+      {label:'Выбрать цвет лака', image:'__RENOME_ASSET_006__', action:() => showView('priceView','nails')},
+      {label:'Онлайн-запись', image:'__RENOME_ASSET_007__', action:() => openBooking()},
+      {label:'Подключиться к Wi‑Fi', image:'__RENOME_ASSET_008__', action:() => openModal('wifiModal')},
+      {label:'Работы', image:'__RENOME_ASSET_009__', href:'https://www.instagram.com/stories/highlights/18256676701085306/'},
+      {label:'Лунный календарь', image:'__RENOME_ASSET_010__', action:() => showView('lunarView')},
+      {label:'Мастера', image:'__RENOME_ASSET_011__', action:() => showView('mastersView')},
+      {label:'Подарочный сертификат', image:'__RENOME_ASSET_003__', href:`https://wa.me/${WHATSAPP}?text=${encodeURIComponent('Здравствуйте! Хочу оформить подарочный сертификат RENOMÉ.')}`},
+      {label:'Оставить отзыв', image:'__RENOME_ASSET_012__', href:'https://2gis.kz/almaty/firm/70000001032690020/tab/reviews'},
+      {label:'Позвать администратора', image:'__RENOME_ASSET_013__', href:`https://wa.me/${WHATSAPP}?text=${encodeURIComponent('Здравствуйте! Позовите, пожалуйста, администратора RENOMÉ.')}`},
+      {label:'Прайс-лист', image:'__RENOME_ASSET_014__', action:() => showView('priceView')},
+      {label:'2GIS / как пройти', image:'__RENOME_ASSET_015__', href:'https://2gis.kz/almaty/firm/70000001032690020'},
+      {label:'Акции', image:'__RENOME_ASSET_016__', info:{title:'Акции', text:'Сейчас действует предложение: −10% на уход для новых гостей. Актуальные акции можно уточнить у администратора.', action:`https://wa.me/${WHATSAPP}?text=${encodeURIComponent('Здравствуйте! Хочу уточнить акции в RENOMÉ.')}`, actionLabel:'Уточнить в WhatsApp'}},
+      {label:'Перейти на сайт', image:'__RENOME_ASSET_017__', href:BOOKING_URL}
+    ];
+
+    const priceSections = [
+      {id:'hair', title:'Волосы', subtitle:'Стрижки, укладки и окрашивание', image:'__RENOME_ASSET_018__', items:[
+        ['Женская стрижка короткая / средняя','60 мин','20 000 ₸'], ['Женская стрижка длинная','60 мин','27 000 ₸'], ['Мужская стрижка','60 мин','20 000 ₸'], ['Укладка Kevin Murphy','60 мин','20 000 ₸'], ['Укладка Oribe','60 мин','30 000 ₸'], ['Окрашивание корней','90 мин','40 000 ₸'], ['Окрашивание в один тон','90–120 мин','45 000 ₸'], ['Сложное окрашивание','5–8 часов','100 000 ₸']
+      ]},
+      {id:'nails', title:'Ногтевой сервис', subtitle:'Маникюр и педикюр', image:'__RENOME_ASSET_006__', items:[
+        ['Маникюр','60 мин','12 000 ₸'], ['Мужской маникюр','60 мин','14 000 ₸'], ['Японский маникюр','60 мин','16 000 ₸'], ['Педикюр','90 мин','16 000 ₸'], ['Мужской педикюр','90 мин','20 000 ₸'], ['Покрытие гель-лаком','30 мин','8 000 ₸'], ['Укрепление твердым материалом','30 мин','4 000 ₸'], ['Лечебный педикюр Golden Trace','90 мин','27 000 ₸']
+      ]},
+      {id:'brows', title:'Брови и ресницы', subtitle:'Оформление и макияж', image:'__RENOME_ASSET_019__', items:[
+        ['Коррекция бровей','30 мин','7 000 ₸'], ['Окрашивание бровей','30 мин','7 000 ₸'], ['Коррекция + окрашивание','45 мин','14 000 ₸'], ['Ламинирование бровей','60 мин','20 000 ₸'], ['Ламинирование ресниц','60 мин','22 000 ₸'], ['Дневной макияж','60 мин','22 000 ₸'], ['Вечерний макияж','60 мин','25 000 ₸']
+      ]},
+      {id:'cosmetology', title:'Косметология', subtitle:'Уходовые и аппаратные процедуры', image:'__RENOME_ASSET_020__', items:[
+        ['Консультация косметолога','30 мин','5 000 ₸'], ['Чистка лица','60 мин','30 000 ₸'], ['Чистка пилингом','75 мин','37 000 ₸'], ['PRX‑T33','45 мин','40 000 ₸'], ['BioRePeel','45 мин','35 000 ₸'], ['Hydrafacial','60 мин','65 000 ₸'], ['Dermadrop','60 мин','50 000 ₸']
+      ]},
+      {id:'body', title:'Массаж и тело', subtitle:'Ручной массаж и уходы', image:'__RENOME_ASSET_021__', items:[
+        ['Общий массаж тела','60 мин','25 000 ₸'], ['Антицеллюлитный массаж','60 мин','24 000 ₸'], ['Лимфодренажный массаж','60 мин','21 000 ₸'], ['Спортивный массаж','60 мин','24 000 ₸'], ['Массаж лица','60 мин','25 000 ₸'], ['Arosha уход','60 мин','40 000 ₸'], ['Прессотерапия','30 мин','10 000 ₸']
+      ]}
+    ];
+
+    const menuItems = [
+      ['Эспрессо','Кофе','Комплимент'],
+      ['Американо','Кофе','Комплимент'],
+      ['Капучино','Кофе','Комплимент'],
+      ['Латте','Кофе','Комплимент'],
+      ['Айс-латте','Холодный кофе','2 800 ₸'],
+      ['Матча латте','Матча','3 500 ₸'],
+      ['Холодная матча латте','Матча','3 500 ₸'],
+      ['Розовое облако','Матча','3 500 ₸'],
+      ['Ягодный чай','Чай','3 500 ₸'],
+      ['Имбирный чай','Чай','3 500 ₸'],
+      ['Классический лимонад','Лимонад','3 500 ₸'],
+      ['Маракуйя лимонад','Лимонад','3 500 ₸'],
+      ['Фитнес фреш','Фреш','4 500 ₸'],
+      ['Десерт дня','Десерт','3 500 ₸']
+    ];
+
+    const careItems = [
+      ['Hydra Calm Serum','Интенсивное увлажнение и сияние кожи.','18 900 ₸','__RENOME_ASSET_005__'],
+      ['Velvet Cleansing Milk','Нежное очищение для ежедневного ухода.','12 900 ₸','__RENOME_ASSET_005__'],
+      ['Rich Moisturizer','Восстановление барьера и комфорта кожи.','16 500 ₸','__RENOME_ASSET_020__'],
+      ['Hair Recovery Mask','Питательная маска для гладкости и блеска волос.','17 900 ₸','__RENOME_ASSET_018__'],
+      ['Nourishing Shampoo','Шампунь для ухода после салона.','14 900 ₸','__RENOME_ASSET_018__'],
+      ['Nourishing Conditioner','Мягкость и питание длины.','14 900 ₸','__RENOME_ASSET_018__'],
+      ['Cuticle Oil','Масло для кутикулы после маникюра.','6 500 ₸','__RENOME_ASSET_006__'],
+      ['Brow Fix Gel','Гель для естественной фиксации бровей.','7 900 ₸','__RENOME_ASSET_019__']
+    ];
+
+    const masters = [{"name": "Асель", "role": "Визажист / бровист", "desc": "Естественный макияж, архитектура и окрашивание бровей.", "img": "__RENOME_ASSET_022__"}, {"name": "Евгения", "role": "Косметолог", "desc": "Уходовые процедуры, эстетика кожи и деликатный подбор ухода.", "img": "__RENOME_ASSET_023__"}, {"name": "Наталья", "role": "Стилист по волосам", "desc": "Стрижки, укладки и работа с формой волос.", "img": "__RENOME_ASSET_024__"}, {"name": "Алина", "role": "Мастер RENOMÉ", "desc": "Аккуратная работа и персональный подход к каждому гостю.", "img": "__RENOME_ASSET_025__"}, {"name": "Нургуль", "role": "Мастер RENOMÉ", "desc": "Beauty-уход с вниманием к деталям и естественному результату.", "img": "__RENOME_ASSET_026__"}, {"name": "Насиба", "role": "Стилист по волосам", "desc": "Укладки, уход и мягкая эстетика образа.", "img": "__RENOME_ASSET_027__"}, {"name": "Оксана", "role": "Мастер RENOMÉ", "desc": "Профессиональный сервис и комфортная атмосфера процедуры.", "img": "__RENOME_ASSET_028__"}, {"name": "Гульнара", "role": "Косметолог / уход", "desc": "Уходовые ритуалы, расслабление и свежесть кожи.", "img": "__RENOME_ASSET_029__"}, {"name": "Анна", "role": "Мастер RENOMÉ", "desc": "Деликатный подход и аккуратная эстетика результата.", "img": "__RENOME_ASSET_030__"}, {"name": "Ирина", "role": "Мастер RENOMÉ", "desc": "Точная работа, чистый результат и забота о комфорте.", "img": "__RENOME_ASSET_031__"}, {"name": "Данара", "role": "Мастер RENOMÉ", "desc": "Эстетичные процедуры и внимательное сопровождение гостя.", "img": "__RENOME_ASSET_032__"}, {"name": "Айнура", "role": "Мастер RENOMÉ", "desc": "Уход, красота и индивидуальный подбор процедуры.", "img": "__RENOME_ASSET_033__"}, {"name": "Сымбат", "role": "Мастер RENOMÉ", "desc": "Мягкая эстетика и профессиональная забота о деталях.", "img": "__RENOME_ASSET_034__"}, {"name": "Куаныш", "role": "Стилист / барбер", "desc": "Аккуратный мужской стиль, форма и ухоженный образ.", "img": "__RENOME_ASSET_035__"}, {"name": "Айгерим", "role": "Мастер RENOMÉ", "desc": "Тёплый сервис, аккуратная работа и эстетичный результат.", "img": "__RENOME_ASSET_036__"}];
+
+    const carts = { price:new Map(), menu:new Map(), shop:new Map() };
+
+    function formatPrice(n){ return new Intl.NumberFormat('ru-RU').format(n) + ' ₸'; }
+    function parsePrice(v){ const m = String(v).match(/\d+/g); return m ? Number(m[0]) : 0; }
+    function openBooking(){ window.open(BOOKING_URL,'_blank'); }
+    function openModal(id){ document.getElementById(id).classList.add('open'); document.body.classList.add('modal-open'); }
+    function closeModal(id){ document.getElementById(id).classList.remove('open'); if(!document.querySelector('.modal.open')) document.body.classList.remove('modal-open'); }
+    function showInfo(info){ document.getElementById('infoTitle').textContent = info.title; document.getElementById('infoText').textContent = info.text; const a=document.getElementById('infoAction'); if(info.action){ a.style.display='inline-flex'; a.href=info.action; a.textContent=info.actionLabel||'Открыть'; } else { a.style.display='none'; } openModal('infoModal'); }
+    function showView(id, anchor){ document.querySelectorAll('.view').forEach(v=>v.classList.remove('active')); document.getElementById(id).classList.add('active'); window.scrollTo({top:0, behavior:'smooth'}); if(anchor){ setTimeout(()=>document.getElementById(anchor)?.scrollIntoView({behavior:'smooth', block:'start'}), 120);} }
+
+    function renderHome(){ const holder=document.getElementById('homeTiles'); holder.innerHTML=''; homeTiles.forEach(tile=>{ const el=document.createElement(tile.href ? 'a' : 'button'); el.className='tile'; if(tile.href){ el.href=tile.href; el.target='_blank'; } el.innerHTML=`<img src="${tile.image}" alt="${tile.label}"><span>${tile.label}</span>`; if(tile.action) el.onclick=(e)=>{ e.preventDefault(); tile.action(); }; if(tile.info) el.onclick=(e)=>{ e.preventDefault(); showInfo(tile.info); }; holder.appendChild(el); }); }
+
+    function renderPrice(){
+      const chips=document.getElementById('priceChips'); const sectionsWrap=document.getElementById('priceSections'); chips.innerHTML=''; sectionsWrap.innerHTML='';
+      priceSections.forEach((sec, si)=>{
+        const chip=document.createElement('button'); chip.className='chip'+(si===0?' active':''); chip.textContent=sec.title; chip.onclick=()=>{ document.querySelectorAll('#priceChips .chip').forEach(c=>c.classList.remove('active')); chip.classList.add('active'); document.getElementById(sec.id).scrollIntoView({behavior:'smooth', block:'start'}); }; chips.appendChild(chip);
+        const card=document.createElement('section'); card.className='panel section-card'; card.id=sec.id; card.innerHTML=`<div class="section-title"><div><h2>${sec.title}</h2><p>${sec.subtitle}</p></div><button class="btn" onclick="openBooking()">Запись</button></div><div class="rows"></div>`;
+        const rows=card.querySelector('.rows');
+        sec.items.forEach((it,ii)=>{ const key=`${sec.id}-${ii}`; const row=document.createElement('div'); row.className='row'; row.innerHTML=`<div><b>${it[0]}</b><small>${sec.title}</small></div><div>${it[1]}</div><div class="price-tag">${it[2]}</div><button class="add-btn" aria-label="Добавить">+</button>`; row.querySelector('button').onclick=()=>addToCart('price', key, it[0], `${sec.title} · ${it[1]}`, it[2]); rows.appendChild(row); });
+        sectionsWrap.appendChild(card);
+      });
+      renderCart('price');
+    }
+
+    function renderMenu(){
+      const wrap=document.getElementById('menuList');
+      wrap.innerHTML='';
+      menuItems.forEach((it, i)=>{
+        const row=document.createElement('div');
+        row.className='menu-item';
+        row.innerHTML=`<div class="menu-main"><span class="menu-name">${it[0]}</span><span class="menu-cat">${it[1]}</span></div><div class="price-tag">${it[2]}</div><button class="add-btn" aria-label="Добавить">+</button>`;
+        row.querySelector('button').onclick=()=>addToCart('menu', `menu-${i}`, it[0], it[1], it[2]);
+        wrap.appendChild(row);
+      });
+      renderCart('menu');
+    }
+
+    function renderMasters(){
+      const wrap=document.getElementById('mastersGrid');
+      const collage=document.getElementById('mastersHeroCollage');
+      if(!wrap) return;
+      if(collage){
+        collage.innerHTML = masters.slice(0,4).map((m)=>`<div class="collage-item"><img src="${m.img}" alt="${m.name}"></div>`).join('');
+      }
+      wrap.innerHTML='';
+      masters.forEach((m,i)=>{
+        const card=document.createElement('article');
+        card.className='panel master-card';
+        card.innerHTML=`
+          <div class="master-photo">
+            <img src="${m.img}" alt="${m.name}">
+            <span class="master-label">${m.role}</span>
+          </div>
+          <div class="master-info">
+            <div class="master-top"><div><h3>${m.name}</h3><p class="master-role">${m.role}</p></div><span class="master-index">${String(i+1).padStart(2,'0')}</span></div>
+            <p class="master-desc">${m.desc}</p>
+            <div class="master-foot"><span class="master-note">RENOMÉ beauty team</span><button class="btn primary" onclick="openBooking()">Записаться</button></div>
+          </div>`;
+        wrap.appendChild(card);
+      });
+    }
+
+    function renderShop(){ const wrap=document.getElementById('shopGrid'); wrap.innerHTML=''; careItems.forEach((it,i)=>{ const card=document.createElement('article'); card.className='panel shop-item'; card.innerHTML=`<div class="pic"><img src="${it[3]}" alt="${it[0]}"></div><h3>${it[0]}</h3><p>${it[1]}</p><div class="foot"><strong>${it[2]}</strong><button class="add-btn">+</button></div>`; card.querySelector('button').onclick=()=>addToCart('shop', `shop-${i}`, it[0], 'Уход после салона', it[2]); wrap.appendChild(card); }); renderCart('shop'); }
+
+    function addToCart(type,key,name,meta,priceLabel){ const cart=carts[type]; const item=cart.get(key) || {name,meta,priceLabel,price:parsePrice(priceLabel),qty:0}; item.qty += 1; cart.set(key,item); renderCart(type); }
+    function changeQty(type,key,delta){ const cart=carts[type]; const item=cart.get(key); if(!item) return; item.qty += delta; if(item.qty<=0) cart.delete(key); renderCart(type); }
+    function clearCart(type){ carts[type].clear(); renderCart(type); }
+    function cartWhatsApp(type){ const cart=carts[type]; if(!cart.size) return `https://wa.me/${WHATSAPP}?text=${encodeURIComponent('Здравствуйте! Хочу записаться / уточнить услуги в RENOMÉ.')}`; let total=0; const lines=[]; cart.forEach(it=>{ total+=it.price*it.qty; lines.push(`${it.name} — ${it.qty} × ${it.priceLabel}`); }); const body=`Здравствуйте! Хочу записаться / оформить заказ в RENOMÉ:\n${lines.join('\n')}\nИтого: ${formatPrice(total)}`; return `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(body)}`; }
+    function renderCart(type){ const target = document.getElementById(type+'Cart'); const cart=carts[type]; const entries=[...cart.entries()]; let total=0; entries.forEach(([,it])=> total += it.price*it.qty); target.innerHTML = `<span class="eyebrow">cart</span><h3>Корзина</h3><p>${type==='price'?'Выбранные услуги будут отправлены администратору.': type==='menu'?'Список напитков можно сразу отправить администратору.':'Товары можно сразу отправить администратору.'}</p>` + (entries.length?`<div class="cart-items">${entries.map(([key,it])=>`<div class="cart-item"><div><strong>${it.name}</strong><small>${it.meta}</small><small>${it.priceLabel}</small></div><div class="counter"><button onclick="changeQty('${type}','${key}',-1)">−</button><span>${it.qty}</span><button onclick="changeQty('${type}','${key}',1)">+</button></div></div>`).join('')}</div>`:`<div class="cart-empty">Пока ничего не выбрано.</div>`) + `<div class="total"><span>Позиции: ${entries.reduce((s,[,it])=>s+it.qty,0)}</span><strong>${formatPrice(total)}</strong></div><div class="actions"><a class="btn primary" id="${type}CheckoutBtn" href="${cartWhatsApp(type)}" target="_blank">${type==='menu'||type==='shop'?'Оформить':'Записаться'} в WhatsApp</a><button class="btn" onclick="clearCart('${type}')">Очистить</button></div>`;
+      const mobileId = type==='price'?'priceCheckoutMobile': type==='menu'?'menuCheckoutMobile':'shopCheckoutMobile'; const topId = type==='price'?'priceCheckoutTop': null; document.getElementById(mobileId).href = cartWhatsApp(type); if(topId && document.getElementById(topId)) document.getElementById(topId).href = cartWhatsApp(type); }
+
+
+    
+    const lunarThemes = [
+      {
+        key:'newMoon', phase:'Новолуние', energy:'обновление и бережность',
+        advice:['Сделайте паузу и выберите мягкий уход: увлажнение, спокойный массаж и восстановление кожи.', 'Новолуние любит нежность: посвятите день восстановлению, воде, отдыху и лёгким beauty-ритуалам.', 'Сегодня лучше замедлиться и дать коже и телу мягкую перезагрузку.'],
+        good:['увлажняющие маски для лица','уход за кожей вокруг глаз','расслабляющий массаж','спа-ритуалы и отдых','деликатный маникюр'],
+        avoid:['агрессивные пилинги','слишком активные процедуры','резкие перемены имиджа','перегрузку организма'],
+        affirm:['Я мягко обновляюсь и наполняюсь красотой.', 'Я выбираю заботу, покой и гармонию.', 'Моё восстановление делает меня ещё прекраснее.']
+      },
+      {
+        key:'waxing', phase:'Растущая Луна', energy:'рост и сияние',
+        advice:['Идеальный день для процедур, которые усиливают сияние и помогают почувствовать себя ухоженно и уверенно.', 'Растущая Луна поддерживает всё, что питает и раскрывает красоту: волосы, кожу, ногти.', 'Сегодня особенно хороши уходы, которые дают накопительный эффект и чувство свежести.'],
+        good:['питательные уходы для кожи','уход за волосами и кожей головы','маникюр и педикюр','массаж лица','процедуры для сияния кожи'],
+        avoid:['спешку в выборе процедур','жёсткие чистки','стрессовые эксперименты'],
+        affirm:['Я расцветаю и позволяю своей красоте проявляться.', 'Я становлюсь ярче, мягче и увереннее каждый день.', 'Моя красота растёт вместе с моей энергией.']
+      },
+      {
+        key:'full', phase:'Полнолуние', energy:'магнетизм и яркость',
+        advice:['Сегодня хочется блистать — выбирайте процедуры, которые подчёркивают внешность, но избегайте всего слишком агрессивного.', 'Полнолуние усиливает харизму и женственность: идеальный день для красивых акцентов и glow-ухода.', 'Ставка дня — на сияние, расслабление и эстетическое удовольствие.'],
+        good:['укладки и стайлинг','брови и ресницы','сияющий уход для лица','ароматерапия и релакс','макияж и подготовка к событию'],
+        avoid:['глубокие травмирующие процедуры','эмоционально спонтанные решения','перегрузку чувствительной кожи'],
+        affirm:['Я сияю и притягиваю восхищение.', 'Моя энергия яркая, красивая и гармоничная.', 'Я позволяю себе быть заметной и прекрасной.']
+      },
+      {
+        key:'waning', phase:'Убывающая Луна', energy:'очищение и восстановление',
+        advice:['Хороший день для очищения, перезагрузки и процедур, которые возвращают телу лёгкость, а коже — свежесть.', 'Убывающая Луна помогает отпускать лишнее: выбирайте детокс, очищение и уход за телом.', 'Сегодня особенно гармоничны процедуры на лёгкость, восстановление и комфорт.'],
+        good:['детокс-уходы','лимфодренажный массаж','мягкое очищение кожи','уход за телом','плановый маникюр'],
+        avoid:['чрезмерные нагрузки','очень тяжёлые уходы','хаотичную смену образа'],
+        affirm:['Я отпускаю лишнее и выбираю лёгкость.', 'Я возвращаю себе спокойствие, ясность и комфорт.', 'Чем мягче я к себе, тем красивее моё состояние.']
+      }
+    ];
+    const lunarSigns = ['Овен','Телец','Близнецы','Рак','Лев','Дева','Весы','Скорпион','Стрелец','Козерог','Водолей','Рыбы'];
+    const lunarProcedureSets = [
+      [
+        {title:'Увлажняющий ритуал для лица', time:'80 мин • 18 900 ₸', img:homeTiles[1].image},
+        {title:'Восстанавливающий уход для волос', time:'60 мин • 16 900 ₸', img:priceSections[0].image},
+        {title:'Маникюр с уходом', time:'90 мин • 9 500 ₸', img:homeTiles[2].image},
+        {title:'Аромамассаж «Гармония»', time:'60 мин • 17 900 ₸', img:priceSections[4].image}
+      ],
+      [
+        {title:'Glow-уход для лица', time:'75 мин • 19 900 ₸', img:priceSections[3].image},
+        {title:'Ламинирование бровей', time:'55 мин • 12 500 ₸', img:priceSections[1].image},
+        {title:'Укладка и восстановление волос', time:'70 мин • 15 900 ₸', img:priceSections[0].image},
+        {title:'Релакс-массаж тела', time:'60 мин • 17 900 ₸', img:priceSections[4].image}
+      ],
+      [
+        {title:'Спа-ритуал для рук', time:'45 мин • 8 900 ₸', img:homeTiles[2].image},
+        {title:'Питательный уход для волос', time:'60 мин • 16 500 ₸', img:priceSections[0].image},
+        {title:'Уход «Чистая кожа»', time:'70 мин • 18 500 ₸', img:priceSections[3].image},
+        {title:'Массаж лица и шеи', time:'50 мин • 13 900 ₸', img:priceSections[4].image}
+      ]
+    ];
+    function lunarSeed(date){ return date.getFullYear()*10000 + (date.getMonth()+1)*100 + date.getDate(); }
+    function getLunarPreset(date){
+      const seed = lunarSeed(date);
+      const synodic = 29.53058867;
+      const epoch = new Date(2025,0,29).getTime();
+      const moonAge = (((date.getTime()-epoch)/86400000)%synodic + synodic)%synodic;
+      let theme;
+      if(moonAge < 2 || moonAge >= 27) theme = lunarThemes[0];
+      else if(moonAge < 13) theme = lunarThemes[1];
+      else if(moonAge < 17) theme = lunarThemes[2];
+      else theme = lunarThemes[3];
+      const pick = (arr, offset=0) => arr[(seed + offset) % arr.length];
+      const rotate = (arr, take, offset=0) => Array.from({length:Math.min(take, arr.length)}, (_,i)=>arr[(i + (seed+offset)%arr.length)%arr.length]);
+      return {
+        phase: theme.phase,
+        energy: theme.energy,
+        sign: lunarSigns[(seed + date.getMonth()) % lunarSigns.length],
+        lunarDay: `${(Math.floor(moonAge)+1)}-й день`,
+        advice: pick(theme.advice, 1),
+        good: rotate(theme.good, 4, 2),
+        avoid: rotate(theme.avoid, Math.min(3, theme.avoid.length), 3),
+        affirm: pick(theme.affirm, 4),
+        procedures: lunarProcedureSets[seed % lunarProcedureSets.length],
+        footer: `На ${date.toLocaleDateString('ru-RU',{day:'numeric',month:'long',year:'numeric'})} Луна советует выбирать красоту в гармонии с вашим состоянием.`
+      };
+    }
+
+    const lunarState = { selected:new Date(), currentMonth:new Date(new Date().getFullYear(), new Date().getMonth(), 1) };
+    function fillList(id, arr){ const el=document.getElementById(id); if(!el) return; el.innerHTML = arr.map(x=>`<li>${x}</li>`).join(''); }
+    function renderLunarCalendar(){
+      const grid = document.getElementById('lunarCalendarGrid'); if(!grid) return;
+      const month = lunarState.currentMonth;
+      const year = month.getFullYear(); const mon = month.getMonth();
+      document.getElementById('lunarMonthLabel').textContent = month.toLocaleDateString('ru-RU',{month:'long', year:'numeric'}).replace(/^./, s=>s.toUpperCase());
+      const dows = ['Пн','Вт','Ср','Чт','Пт','Сб','Вс'];
+      let html = dows.map(d=>`<div class="dow">${d}</div>`).join('');
+      const first = new Date(year, mon, 1); const start = (first.getDay()+6)%7; const daysInMonth = new Date(year, mon+1, 0).getDate(); const prevDays = new Date(year, mon, 0).getDate();
+      for(let i=0;i<start;i++){ html += `<button class="muted" onclick="selectLunarDate(${year},${mon-1},${prevDays-start+i+1})">${prevDays-start+i+1}</button>`; }
+      for(let d=1; d<=daysInMonth; d++){
+        const isSel = lunarState.selected.getFullYear()===year && lunarState.selected.getMonth()===mon && lunarState.selected.getDate()===d;
+        const now = new Date(); const isToday = now.getFullYear()===year && now.getMonth()===mon && now.getDate()===d;
+        html += `<button class="${isSel?'active':''} ${isToday?'today':''}" onclick="selectLunarDate(${year},${mon},${d})">${d}</button>`;
+      }
+      const cells = start + daysInMonth; const rem = (7 - (cells % 7)) % 7;
+      for(let i=1;i<=rem;i++){ html += `<button class="muted" onclick="selectLunarDate(${year},${mon+1},${i})">${i}</button>`; }
+      grid.innerHTML = html;
+    }
+    function renderLunarDashboard(){
+      renderLunarCalendar();
+      const date = lunarState.selected; const preset = getLunarPreset(date);
+      const formatted = date.toLocaleDateString('ru-RU',{day:'numeric', month:'long', year:'numeric'});
+      document.getElementById('lunarDateTitle').textContent = formatted;
+      document.getElementById('lunarDayName').textContent = date.toLocaleDateString('ru-RU',{weekday:'long'}).replace(/^./, s=>s.toUpperCase());
+      document.getElementById('factLunarDay').textContent = preset.lunarDay;
+      document.getElementById('factPhase').textContent = preset.phase;
+      document.getElementById('factSign').textContent = preset.sign;
+      document.getElementById('factEnergy').textContent = preset.energy;
+      document.getElementById('lunarAdvice').textContent = preset.advice;
+      fillList('lunarGood', preset.good); fillList('lunarAvoid', preset.avoid);
+      document.getElementById('lunarAffirm').textContent = preset.affirm;
+      document.getElementById('lunarFooterNote').textContent = preset.footer;
+      const procs = document.getElementById('lunarProcs'); if(procs) procs.innerHTML = preset.procedures.map(p=>`<div class="mini-proc"><img src="${p.img}" alt="${p.title}"><div class="txt"><b>${p.title}</b><small>${p.time}</small></div></div>`).join('');
+    }
+    function selectLunarDate(y,m,d){ lunarState.selected = new Date(y,m,d); lunarState.currentMonth = new Date(lunarState.selected.getFullYear(), lunarState.selected.getMonth(), 1); renderLunarDashboard(); }
+    function changeLunarMonth(delta){ lunarState.currentMonth = new Date(lunarState.currentMonth.getFullYear(), lunarState.currentMonth.getMonth()+delta, 1); renderLunarCalendar(); }
+    function goToTodayLunar(){ lunarState.selected = new Date(); lunarState.currentMonth = new Date(lunarState.selected.getFullYear(), lunarState.selected.getMonth(), 1); renderLunarDashboard(); }
+    function renderLunar(){ renderLunarDashboard(); }
+
+
+    document.getElementById('copyWifiBtn').onclick = async ()=>{ try{ await navigator.clipboard.writeText('Wi‑Fi: RENOME_GUEST\nПароль: renome2026'); }catch(e){} const btn=document.getElementById('copyWifiBtn'); const old=btn.textContent; btn.textContent='Скопировано ✓'; setTimeout(()=>btn.textContent=old,1500); };
+    document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click', e=>{ if(e.target===m) closeModal(m.id); }));
+    document.addEventListener('keydown', e=>{ if(e.key==='Escape'){ document.querySelectorAll('.modal.open').forEach(m=>closeModal(m.id)); } });
+
+
+    async function loadRenomeAssetHtml(){
+      try{
+        const response = await fetch('assets.html', {cache:'force-cache'});
+        const htmlText = await response.text();
+        const match = htmlText.match(/<script id="renome-assets" type="application\/json">([\s\S]*?)<\/script>/);
+        if(!match) throw new Error('assets.html map not found');
+        const assets = JSON.parse(match[1]);
+        const resolveAsset = (value) => (typeof value === 'string' && assets[value]) ? assets[value] : value;
+        const walk = (value) => {
+          if(Array.isArray(value)){
+            for(let i=0;i<value.length;i++) value[i] = walk(value[i]);
+            return value;
+          }
+          if(value && typeof value === 'object'){
+            Object.keys(value).forEach(k => value[k] = walk(value[k]));
+            return value;
+          }
+          return resolveAsset(value);
+        };
+        [homeTiles, priceSections, careItems, masters].forEach(walk);
+        if(typeof lunarProcedureSets !== 'undefined') walk(lunarProcedureSets);
+        document.querySelectorAll('style').forEach(style => {
+          let text = style.textContent;
+          Object.keys(assets).forEach(key => { text = text.split(key).join(assets[key]); });
+          style.textContent = text;
+        });
+        document.querySelectorAll('[src]').forEach(el => {
+          const current = el.getAttribute('src');
+          if(assets[current]) el.setAttribute('src', assets[current]);
+        });
+      }catch(error){
+        console.warn('RENOMÉ assets were not loaded. Upload assets.html next to index.html.', error);
+      }
+    }
+
+    (async()=>{
+      await loadRenomeAssetHtml();
+      renderHome(); renderPrice(); renderMenu(); renderMasters(); renderShop(); renderLunar();
+    })();
+
+  </script>
+</body>
+</html>
