@@ -22,11 +22,11 @@
     .kiosk{width:min(820px, 100%); padding:0; background:transparent; border-radius:28px; box-shadow:none; position:relative}
     .kiosk:before,.kiosk:after{content:none !important; display:none !important}
     .screen{min-height:860px; background:linear-gradient(180deg,rgba(255,255,255,.62),rgba(250,246,241,.54)); border-radius:34px; padding:30px 24px 30px; box-shadow:0 18px 44px rgba(58,38,22,.10), inset 0 0 0 1px rgba(255,255,255,.88); backdrop-filter:blur(18px)}
-    .screen-head{display:grid; place-items:center; margin-bottom:18px; gap:10px}
+    .screen-head{display:grid; place-items:center; margin-bottom:16px; gap:8px}
     .screen-head img{display:none}
-    .brand-logo-shell{display:flex;justify-content:center;align-items:center;padding:14px 20px;border-radius:28px;background:linear-gradient(180deg,rgba(255,255,255,.62),rgba(255,248,243,.34));border:1px solid rgba(255,255,255,.84);box-shadow:0 14px 30px rgba(58,38,22,.07), inset 0 1px 0 rgba(255,255,255,.76);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
-    .brand-logo-shell img{display:block;width:min(420px,72vw);height:auto;filter:drop-shadow(0 10px 18px rgba(58,38,22,.06))}
-    .screen-sub{margin-top:2px; color:#9c8775; font-size:.84rem; text-transform:uppercase; letter-spacing:.16em; text-align:center} .brand-title{display:none} .brand-subline{width:min(240px,58vw);height:1px;background:linear-gradient(90deg,transparent,#c8b29f,transparent);margin:10px auto 0;position:relative} .brand-subline:after{content:'✦';position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:.75rem;color:#b5987d;background:#f5eee6;padding:0 10px}
+    .brand-logo-shell{display:none}
+    .brand-logo-shell img{display:none}
+    .screen-sub{margin-top:0; color:#9c8775; font-size:.84rem; text-transform:uppercase; letter-spacing:.16em; text-align:center} .brand-title{display:block;margin:0;font-family:Georgia,'Times New Roman',serif;font-size:clamp(2.65rem,8vw,4.6rem);font-weight:400;letter-spacing:.18em;line-height:.95;color:#2e241f;text-align:center;text-transform:uppercase} .brand-subline{width:min(240px,58vw);height:1px;background:linear-gradient(90deg,transparent,#c8b29f,transparent);margin:10px auto 0;position:relative} .brand-subline:after{content:'✦';position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:.75rem;color:#b5987d;background:#f5eee6;padding:0 10px}
     .tile-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:16px; max-width:690px; margin:0 auto}
     .tile{position:relative; aspect-ratio:1/1; border:1px solid rgba(255,255,255,.72); border-radius:28px; overflow:hidden; background:linear-gradient(180deg,rgba(255,255,255,.26),rgba(255,255,255,.12)); box-shadow:0 16px 36px rgba(54,35,22,.12), inset 0 1px 0 rgba(255,255,255,.72); cursor:pointer; padding:0; backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px)}
     .tile img{width:100%; height:100%; object-fit:cover; transform:scale(1.02); transition:transform .35s ease, filter .35s ease; filter:saturate(.95) contrast(.98)}
@@ -285,7 +285,7 @@
       <div class="home-shell">
         <div class="kiosk">
           <div class="screen">
-            <div class="screen-head"><div class="brand-logo-shell"><img src="__RENOME_ASSET_002__" alt="RENOMÉ"></div><div class="screen-sub">ваша красота — наше искусство</div>
+            <div class="screen-head"><h1 class="brand-title">RENOMÉ</h1><div class="screen-sub">ваша красота — наше искусство</div>
             </div><div class="brand-subline"></div>
             <div class="tile-grid" id="homeTiles"></div>
           </div>
